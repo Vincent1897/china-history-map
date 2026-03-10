@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国历史政权演变地图 - 从战国至今</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft Yahei', sans-serif;
+            background: #f5f5f5;
+        }
+        .header {
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            line-height: 80px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        #map-container {
+            width: 90%;
+            height: calc(100vh - 220px);
+            margin: 20px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .event-panel {
+            width: 90%;
+            margin: 0 auto 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        .event-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .event-content {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">中国历史政权演变地图 · 公元前475年 - 公元2025年</div>
+    <div id="map-container"></div>
+    <div class="event-panel">
+        <div class="event-title" id="event-title">战国时期（公元前475年 - 公元前221年）</div>
+        <div class="event-content" id="event-content">
+            战国时期是中国历史上的大分裂时期，经过春秋时期旷日持久的争霸战争，周王朝境内的诸侯国数量大大减少。三家分晋后，韩、赵、魏跻身强国之列，战国七雄格局正式形成，分别是：秦、楚、齐、燕、赵、魏、韩。<br>
+            重大事件：商鞅变法、合纵连横、长平之战、百家争鸣。
+        </div>
+    </div>
+
+    <script>
+        const myChart = echarts.init(document.getElementById('map-container'));
+
+        // 历史时期数据
+        const periods = [
+            {
+                year: -475,
+                name: '战国',
+                regoins: [
+                    { name: '秦国', value: 1, itemStyle: { color: '#5470c6' } },
+                    { name: '楚国', value: 1, itemStyle: { color: '#91cc75' } },
+                    { name: '齐国', value: 1, itemStyle: { color: '#fac858' } },
+                    { name: '燕国', value: 1, itemStyle: { color: '#ee6666' } },
+                    { name: '赵国', value: 1, itemStyle: { color: '#73c0de' } },
+                    { name: '魏国', value: 1, itemStyle: { color: '#3ba272' } },
+                    { name: '韩国', value: 1, itemStyle: { color: '#fc8452' } }
+                ],
+                event: '战国时期是中国历史上的大分裂时期，经过春秋时期旷日持久的争霸战争，周王朝境内的诸侯国数量大大减少。三家分晋后，韩、赵、魏跻身强国之列，战国七雄格局正式形成，分别是：秦、楚、齐、燕、赵、魏、韩。<br>重大事件：商鞅变法、合纵连横、长平之战、百家争鸣。'
+            },
+            {
+                year: -221,
+                name: '秦朝',
+                regoins: [
+                    { name: '秦朝', value: 1, itemStyle: { color: '#5470c6' } }
+                ],
+                event: '公元前221年，秦始皇嬴政统一六国，建立了中国历史上第一个大一统王朝——秦朝，定都咸阳。秦朝结束了自春秋战国以来五百年来诸侯分裂割据的局面，成为中国历史上第一个中央集权制国家。<br>重大事件：统一度量衡、书同文车同轨、修筑长城、焚书坑儒。'
+            },
+            {
+                year: -202,
+                name: '西汉',
+                regoins: [
+                    { name: '西汉', value: 1, itemStyle: { color: '#91cc75' } }
+                ],
+                event: '公元前202年，刘邦在楚汉之争中获胜，建立汉朝，史称西汉，定都长安。西汉是中国历史上的鼎盛时期之一，经文景之治、汉武盛世，疆域空前扩大，丝绸之路开辟，儒家思想成为正统。<br>重大事件：文景之治、张骞出使西域、罢黜百家独尊儒术、卫青霍去病北击匈奴。'
+            },
+            {
+                year: 618,
+                name: '唐朝',
+                regoins: [
+                    { name: '唐朝', value: 1, itemStyle: { color: '#fac858' } }
+                ],
+                event: '公元618年，唐国公李渊称帝，建立唐朝，定都长安。唐朝是中国历史上最强盛的朝代之一，政治清明、经济繁荣、文化昌盛、对外交流频繁，疆域空前辽阔，被周边国家尊为“天可汗”。<br>重大事件：贞观之治、开元盛世、安史之乱、玄奘西行、鉴真东渡。'
+            },
+            {
+                year: 960,
+                name: '北宋',
+                regoins: [
+                    { name: '北宋', value: 1, itemStyle: { color: '#ee6666' } },
+                    { name: '辽国', value: 1, itemStyle: { color: '#73c0de' } },
+                    { name: '西夏', value: 1, itemStyle: { color: '#3ba272' } }
+                ],
+                event: '公元960年，赵匡胤陈桥兵变建立宋朝，史称北宋，定都开封。北宋时期经济文化高度繁荣，科技发达，但军事孱弱，与北方的辽国、西夏长期对峙。<br>重大事件：杯酒释兵权、王安石变法、靖康之耻、活字印刷术发明。'
+            },
+            {
+                year: 1368,
+                name: '明朝',
+                regoins: [
+                    { name: '明朝', value: 1, itemStyle: { color: '#fc8452' } }
+                ],
+                event: '公元1368年，朱元璋推翻元朝统治，建立明朝，定都南京，后明成祖朱棣迁都北京。明朝是中国历史上最后一个由汉族建立的大一统王朝，国力强盛，远洋航海技术发达。<br>重大事件：郑和下西洋、土木堡之变、张居正改革、李自成起义。'
+            },
+            {
+                year: 1644,
+                name: '清朝',
+                regoins: [
+                    { name: '清朝', value: 1, itemStyle: { color: '#9a60b4' } }
+                ],
+                event: '公元1644年，清军入关，逐步统一全国，建立清朝，定都北京。清朝前期疆域辽阔，是中国历史上实际控制疆域最大的朝代之一，后期闭关锁国，逐渐落后于世界。<br>重大事件：康乾盛世、鸦片战争、太平天国运动、辛亥革命。'
+            },
+            {
+                year: 1949,
+                name: '中华人民共和国',
+                regoins: [
+                    { name: '中华人民共和国', value: 1, itemStyle: { color: '#ee6666' } }
+                ],
+                event: '1949年10月1日，中华人民共和国成立，定都北京，标志着中国新民主主义革命的胜利，中国人民从此站起来了，进入了人民当家作主的新时代。<br>重大事件：改革开放、香港澳门回归、脱贫攻坚战全面胜利、嫦娥探月工程。'
+            }
+        ];
+
+        // 时间轴刻度
+        const timelineLabels = periods.map(p => p.year < 0 ? `${-p.year}BC` : `${p.year}AD`);
+
+        const option = {
+            baseOption: {
+                timeline: {
+                    axisType: 'category',
+                    orient: 'horizontal',
+                    autoPlay: false,
+                    playInterval: 2000,
+                    data: timelineLabels,
+                    bottom: 10,
+                    label: {
+                        fontSize: 14,
+                        color: '#333'
+                    },
+                    checkpointStyle: {
+                        color: '#667eea',
+                        borderColor: '#667eea'
+                    },
+                    controlStyle: {
+                        color: '#667eea',
+                        borderColor: '#667eea'
+                    }
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: function (params) {
+                        return params.name;
+                    }
+                },
+                visualMap: {
+                    show: false,
+                    min: 0,
+                    max: 1,
+                    inRange: {
+                        color: ['#fff', '#667eea']
+                    }
+                }
+            },
+            options: periods.map(period => ({
+                title: {
+                    text: period.name,
+                    subtext: period.year < 0 ? `公元前${-period.year}年` : `公元${period.year}年`,
+                    left: 'center',
+                    top: 20,
+                    textStyle: {
+                        fontSize: 24,
+                        color: '#333'
+                    },
+                    subtextStyle: {
+                        fontSize: 16,
+                        color: '#666'
+                    }
+                },
+                series: [
+                    {
+                        name: period.name,
+                        type: 'map',
+                        map: 'china',
+                        roam: true,
+                        label: {
+                            show: true,
+                            fontSize: 12,
+                            color: '#333'
+                        },
+                        emphasis: {
+                            label: {
+                                color: '#fff',
+                                fontSize: 14
+                            },
+                            itemStyle: {
+                                areaColor: '#667eea'
+                            }
+                        },
+                        data: period.regoins
+                    }
+                ]
+            }))
+        };
+
+        myChart.setOption(option);
+
+        // 监听时间轴切换事件，更新大事件面板
+        myChart.on('timelinechanged', function (params) {
+            const period = periods[params.currentIndex];
+            document.getElementById('event-title').innerText = `${period.name}（${period.year < 0 ? `公元前${-period.year}年` : `公元${period.year}年`}）`;
+            document.getElementById('event-content').innerHTML = period.event;
+        });
+
+        // 响应式适配
+        window.addEventListener('resize', function () {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
